@@ -15,8 +15,8 @@ pipeline {
         stage('Pull') {
             steps {
                 sh """
-                    ssh ${DEPLOY_HOST} '
-                        cd ${SERVICE_DIR}
+                    ssh $DEPLOY_HOST '
+                        cd $SERVICE_DIR
                         git fetch origin
                         git checkout ${params.BRANCH}
                         git reset --hard origin/${params.BRANCH}
@@ -27,17 +27,17 @@ pipeline {
 
         stage('Build') {
             steps {
-                sh """
-                    ssh ${DEPLOY_HOST} 'cd ${SERVICE_DIR} && docker compose build'
-                """
+                sh '''
+                    ssh $DEPLOY_HOST "cd $SERVICE_DIR && docker compose build"
+                '''
             }
         }
 
         stage('Deploy') {
             steps {
-                sh """
-                    ssh ${DEPLOY_HOST} 'cd ${SERVICE_DIR} && docker compose up -d'
-                """
+                sh '''
+                    ssh $DEPLOY_HOST "cd $SERVICE_DIR && docker compose up -d"
+                '''
             }
         }
 
