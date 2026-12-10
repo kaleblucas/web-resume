@@ -6,7 +6,7 @@ pipeline {
     }
 
     environment {
-        DEPLOY_HOST = 'root@192.168.4.109'
+        DEPLOY_HOST = 'root@192.168.4.108'
         SERVICE_DIR = '/opt/services/portfolio'
         CONTAINER   = 'web-resume'
     }
